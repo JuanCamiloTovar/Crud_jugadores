@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Gestion de jugadores</title>
+</head>
+<body>
+    <h1>Gestion de jugadores</h1>
+    <div class="container_agregar">
+        <h2>Agregar Jugador</h2>
+        <form action="" onsubmit="event.preventDefault(); agregar()">
+            <label for="nombre_jugador">Nombre Jugador</label>
+            <input type="text" id="nombre_jugador" required>
+            <label for="id_equipo">Equipo</label>
+            <select name="id_equipo" id="id_equipo" required>
+                <option value="">Seleccione un equipo</option>
+                <option value="1">Real Madrid</option>
+            </select>
+            <button type="submit">Agregar Jugador</button>
+        </form>
+    </div>
+    <div class="container_consultar">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Equipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="jugadores">
+                
+            </tbody>
+        </table>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        consulta_jugadores();
+        
+    </script>
+</body>
+</html>
