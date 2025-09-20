@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Gestion de Jugadores</title>
+</head>
+<body>
+    <h1>Actualizar Jugador</h1>
+    <form action="" onsubmit="event.preventDefault(); actualizar(id_url)">
+        <label for="nombre_jugador">Nombre Jugador</label>
+        <input type="text" id="nombre_jugador" required>
+        <label for="id_equipo">Equipo</label>
+        <select name="id_equipo" id="id_equipo" required>
+            <option value="hola" id="info_bd">Seleccione un equipo</option>
+            <option value="1">Real Madrid</option>
+        </select>
+        <button type="submit">Actualizar Jugador</button>
+    </form>
+    <script>
+        const buscar = new URLSearchParams(window.location.search)
+        const id_url = buscar.get('id')
+        consulta_indi(id_url)
+    </script>
+</body>
+</html>

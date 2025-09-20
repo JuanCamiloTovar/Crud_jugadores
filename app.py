@@ -16,7 +16,6 @@ def consulta():
             with conn.cursor() as cur:
                 cur.execute("SELECT id_jugador,jugador.nombre as nombre_jugador,equipo.nombre as nombre_equipo FROM jugador JOIN equipo ON jugador.id_equipo = equipo.id_equipo")
         jugadores = cur.fetchall()
-        print(jugadores)
         if jugadores:
             return jsonify({'Jugadores':jugadores, 'Mensaje': 'Lista de jugadores'})
         else:
@@ -30,7 +29,7 @@ def consulta_individual(id):
     try:
         with conexion() as conn:
             with conn.cursor() as cur:
-                cur.execute("SELECT * FROM jugador WHERE id_jugador = %s",(id))
+                cur.execute("SELECT id_jugador,jugador.nombre as nombre_jugador,equipo.nombre as nombre_equipo FROM jugador JOIN equipo ON jugador.id_equipo = equipo.id_equipo WHERE id_jugador = %s",(id))
         jugadores = cur.fetchone()
         if jugadores:
             return jsonify({'Jugadores':jugadores, 'Mensaje': 'Jugador consultado'})
